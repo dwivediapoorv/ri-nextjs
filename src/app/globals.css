@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #061a15;
+  --color-pine: #0d2a22;
+  --color-moss: #14382d;
+  --color-edge: #1f4a3b;
+  --color-lime: #c9f53b;
+  --color-limedeep: #a8d41f;
+  --color-cream: #f1f5ec;
+  --color-sage: #9db3a7;
+  --color-ink: #06201a;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-cream);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .btn-lime {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  .btn-lime:hover {
+    background: var(--color-limedeep);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    color: var(--color-cream);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-edge);
+  }
+  .btn-ghost:hover {
+    text-decoration-color: var(--color-lime);
+  }
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-lime);
+  }
+  .h-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  .card {
+    background: var(--color-pine);
+    border: 1px solid var(--color-edge);
+    border-radius: 1rem;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.drift {
+  animation: drift 6s ease-in-out infinite;
+}
